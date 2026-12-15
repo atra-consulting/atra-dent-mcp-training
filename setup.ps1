@@ -25,7 +25,7 @@ subproject.
 
 Checked:
   java 25, mvn         Rechenkern, Kernsystem, Wissensdienst, agenten
-  node 20.19+, npm     sachbearbeiter-ui, kunden-chat
+  node 22.17+, npm     sachbearbeiter-ui, kunden-chat
   typst, python        hint only -- rebuilding the documents, the Rechnung form
   .env                 hint only -- GEMINI_API_KEY for the three agents
 
@@ -117,13 +117,13 @@ function Test-Node {
     $parts = $version.Split('.')
     $major = [int]$parts[0]
     $minor = [int]$parts[1]
-    if ($major -lt 20 -or ($major -eq 20 -and $minor -lt 19)) {
+    if ($major -lt 22 -or ($major -eq 22 -and $minor -lt 17)) {
       $ok = $false
-      $missing.Add("node -- Version $version ist zu alt, Vite 8 verlangt 20.19+ oder 22.12+: https://nodejs.org")
+      $missing.Add("node -- Version $version ist zu alt, SvelteKit 3 verlangt 22.17+: https://nodejs.org")
     }
   } else {
     $ok = $false
-    $missing.Add("node -- Die Oberflächen brauchen Node.js 20.19+ (oder 22.12+): https://nodejs.org (Windows: winget install OpenJS.NodeJS.LTS)")
+    $missing.Add("node -- Die Oberflächen brauchen Node.js 22.17+: https://nodejs.org (Windows: winget install OpenJS.NodeJS.LTS)")
   }
   if (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
     $ok = $false

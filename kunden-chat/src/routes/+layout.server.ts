@@ -1,5 +1,5 @@
-import { avatarUrl } from '$lib/server/avatar';
-import { readKunde } from '$lib/server/kernsystem';
+import { avatarUrl } from '#lib/server/avatar.ts';
+import { readKunde } from '#lib/server/kernsystem.ts';
 
 export async function load({ cookies }) {
 	const id = Number(cookies.get('demo-kunde'));

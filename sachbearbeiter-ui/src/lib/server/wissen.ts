@@ -1,5 +1,5 @@
-import { env } from '$env/dynamic/private';
-import { ApiError, type ProblemDetails, type TarifId } from '$lib/types/api';
+import { WISSEN_URL } from '$app/env/private';
+import { ApiError, type ProblemDetails, type TarifId } from '#lib/types/api.ts';
 import type {
 	Dokument,
 	GozPruefungRequest,
@@ -7,9 +7,9 @@ import type {
 	SucheRequest,
 	SucheResult,
 	Vertraulichkeit
-} from '$lib/types/wissen';
+} from '#lib/types/wissen.ts';
 
-export const wissenBase = () => env.WISSEN_URL ?? 'http://localhost:8082/api/v1';
+export const wissenBase = () => WISSEN_URL ?? 'http://localhost:8082/api/v1';
 
 async function httpRequest<T>(path: string, init?: RequestInit): Promise<T | null> {
 	const response = await fetch(`${wissenBase()}${path}`, {
@@ -19,6 +19,7 @@ async function httpRequest<T>(path: string, init?: RequestInit): Promise<T | nul
 	if (response.status === 404) return null;
 	if (!response.ok) {
 		const problem = (await response.json().catch(() => null)) as ProblemDetails | null;
+
 		throw new ApiError(
 			problem ?? {
 				title: `Wissensdienst antwortete mit ${response.status}`,
@@ -45,8 +46,13 @@ export async function searchBedingungswerk(request: SucheRequest): Promise<Suche
 		method: 'POST',
 		body: JSON.stringify(request)
 	});
+
 	if (!result)
-		throw new ApiError({ title: 'Unerwartete Antwort der Bedingungssuche', status: 500 });
+		throw new ApiError({
+			title: 'Unerwartete Antwort der Bedingungssuche',
+			status: 500
+		});
+
 	return result;
 }
 

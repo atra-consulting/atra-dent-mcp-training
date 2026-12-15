@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import { env } from '$env/dynamic/private';
-import type { Bewertungsempfehlung, Schadensfallstatus } from '$lib/types/api';
-import type { Outcome, PruefungResponse } from '$lib/types/schadensfallagent';
+import { SCHADENSFALLAGENT_URL } from '$app/env/private';
+import type { Bewertungsempfehlung, Schadensfallstatus } from '#lib/types/api.ts';
+import type { Outcome, PruefungResponse } from '#lib/types/schadensfallagent.ts';
 
 export const DEFAULT_URL = 'http://localhost:8087/';
 
@@ -49,7 +49,6 @@ interface Part {
 	text?: string;
 	data?: unknown;
 }
-
 interface Artifact {
 	name?: string;
 	parts?: Part[];
@@ -164,7 +163,7 @@ function error(message: { code?: number; message?: string }): PruefungResponse {
 }
 
 function url(): string {
-	const raw = env.SCHADENSFALLAGENT_URL?.trim() || DEFAULT_URL;
+	const raw = SCHADENSFALLAGENT_URL?.trim() || DEFAULT_URL;
 	return raw.endsWith('/') ? raw : `${raw}/`;
 }
 

@@ -1,14 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parse } from 'yaml';
-import { env } from '$env/dynamic/private';
-import type { Tarifwerk } from '$lib/types/tarifwerk';
+import { TARIFE_YAML_PATH } from '$app/env/private';
+import type { Tarifwerk } from '#lib/types/tarifwerk.ts';
 
 let loaded: Tarifwerk | null = null;
 
 export function tarifwerk(): Tarifwerk {
 	if (!loaded) {
-		const path = resolve(process.cwd(), env.TARIFE_YAML_PATH ?? '../wissen/daten/tarife.yaml');
+		const path = resolve(process.cwd(), TARIFE_YAML_PATH ?? '../wissen/daten/tarife.yaml');
 		const catalog = parse(readFileSync(path, 'utf8')) as Tarifwerk;
 		for (const tariff of catalog.tarife) {
 			if (!tariff.leistungen && tariff.leistungen_wie) {

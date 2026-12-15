@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
-import { avatarUrl } from '$lib/server/avatar';
-import { CONVERSATION_COOKIE } from '$lib/server/conversation';
-import { readKunde, listKunden } from '$lib/server/kernsystem';
+import { avatarUrl } from '#lib/server/avatar.ts';
+import { CONVERSATION_COOKIE } from '#lib/server/conversation.ts';
+import { readKunde, listKunden } from '#lib/server/kernsystem.ts';
 
 export async function load() {
 	try {

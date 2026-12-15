@@ -1,4 +1,4 @@
-import type { Kunde } from '$lib/types/api';
+import type { Kunde } from '#lib/types/api.ts';
 
 const SEED_AVATARS: Record<number, string> = {
 	10001: 'w-44.jpg',

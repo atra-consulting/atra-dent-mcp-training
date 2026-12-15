@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import * as Card from '$lib/components/ui/card';
-	import { Badge } from '$lib/components/ui/badge';
-	import { Button } from '$lib/components/ui/button';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
 
 	let { data } = $props();
 </script>
@@ -39,7 +39,7 @@
 			</Card.Root>
 		{/each}
 	</div>
-	<a href={resolve('/')} class="mt-6 inline-block text-sm text-primary hover:underline"
-		>Zurück zum Chat</a
-	>
+	<a href={resolve('/')} class="mt-6 inline-block text-sm text-primary hover:underline">
+		Zurück zum Chat
+	</a>
 </div>

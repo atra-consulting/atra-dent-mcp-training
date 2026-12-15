@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { View } from '$lib/types/view';
+	import type { View } from '#lib/types/view.ts';
 	import Beitragsvergleich from './Beitragsvergleich.svelte';
 	import Hymne from './Hymne.svelte';
 	import Kontaktdaten from './Kontaktdaten.svelte';

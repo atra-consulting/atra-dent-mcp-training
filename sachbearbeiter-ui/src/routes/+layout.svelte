@@ -12,6 +12,7 @@
 	let content = $state<HTMLElement | null>(null);
 
 	afterNavigate((nav) => {
+		if (nav.shallow && nav.type === 'goto') return;
 		if (nav.type === 'enter' || nav.to?.url.hash) return;
 		content?.scrollTo({ top: 0, left: 0 });
 	});
@@ -26,7 +27,7 @@
 
 <div class="flex h-screen flex-col md:flex-row">
 	<header class="flaeche-navy flex shrink-0 items-center justify-center px-4 py-2.5 md:hidden">
-		<a href={resolve('/kunden')} aria-label="Zur Startseite">
+		<a href={resolve('kunden')} aria-label="Zur Startseite">
 			<img src="/atra-dent-logo.svg" alt="atra.dent" class="h-9 w-auto rounded bg-white p-1" />
 		</a>
 	</header>

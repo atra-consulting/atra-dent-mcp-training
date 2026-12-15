@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
-import type { RechnungsextraktionResult } from '$lib/types/api';
-import { displayName } from '$lib/trace';
-import type { AgentClient, AgentEvent, AgentInput, TracePoint } from '$lib/types/chat';
-import { viewsFrom, type View } from '$lib/types/view';
+import type { RechnungsextraktionResult } from '#lib/types/api.ts';
+import { displayName } from '#lib/trace.ts';
+import type { AgentClient, AgentEvent, AgentInput, TracePoint } from '#lib/types/chat.ts';
+import { viewsFrom, type View } from '#lib/types/view.ts';
 
 export const DEFAULT_URL = 'http://localhost:8084/';
 

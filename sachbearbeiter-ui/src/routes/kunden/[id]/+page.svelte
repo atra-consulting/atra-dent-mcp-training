@@ -2,15 +2,15 @@
 	import { resolve } from '$app/paths';
 	import TrendingDown from '@lucide/svelte/icons/trending-down';
 	import TrendingUp from '@lucide/svelte/icons/trending-up';
-	import * as Card from '$lib/components/ui/card';
-	import { Badge } from '$lib/components/ui/badge';
-	import { Button, buttonVariants } from '$lib/components/ui/button';
-	import { date, euro } from '$lib/format';
-	import PageHeader from '$lib/components/page-header.svelte';
-	import SchadensfallTable from '$lib/components/schadensfall-table.svelte';
-	import SchadensfallEditDialog from '$lib/components/schadensfall-edit-dialog.svelte';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { Button, buttonVariants } from '#lib/components/ui/button/index.ts';
+	import { date, euro } from '#lib/format.ts';
+	import PageHeader from '#lib/components/page-header.svelte';
+	import SchadensfallTable from '#lib/components/schadensfall-table.svelte';
+	import SchadensfallEditDialog from '#lib/components/schadensfall-edit-dialog.svelte';
 	import { invalidateAll } from '$app/navigation';
-	import type { Schadensfall } from '$lib/types/api';
+	import type { Schadensfall } from '#lib/types/api.ts';
 
 	let { data, form } = $props();
 	const kunde = $derived(data.kunde);
@@ -40,7 +40,7 @@
 
 <PageHeader
 	eyebrow="Bestand"
-	eyebrowHref={resolve('/kunden')}
+	eyebrowHref={resolve('kunden')}
 	title="{kunde.vorname} {kunde.nachname}"
 	subline="Kundennummer {kunde.id}"
 >
@@ -48,9 +48,9 @@
 		<img src={data.avatar} alt="" class="size-14 shrink-0 rounded-full ring-2 ring-white/25" />
 	{/snippet}
 	{#snippet actions()}
-		<Button variant="secondary" href={resolve('/kunden/[id]/bearbeiten', { id: String(kunde.id) })}
-			>Bearbeiten</Button
-		>
+		<Button variant="secondary" href={resolve('/kunden/[id]/bearbeiten', { id: String(kunde.id) })}>
+			Bearbeiten
+		</Button>
 	{/snippet}
 
 	<div class="mt-5 flex flex-wrap items-center gap-2">
@@ -98,6 +98,7 @@
 		{@render stat('Erstattet gesamt', euro(data.erstattungTotal))}
 		<div class="min-w-0">
 			<p class="text-xs tracking-wide text-muted-foreground uppercase">Saldo</p>
+
 			<p
 				class="mt-1 text-xl font-semibold wrap-anywhere {data.balance !== null && data.balance < 0
 					? 'text-destructive'

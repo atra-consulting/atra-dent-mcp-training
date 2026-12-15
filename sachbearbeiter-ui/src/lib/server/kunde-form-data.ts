@@ -1,4 +1,4 @@
-import type { KundeSchreiben, Kundenstatus, TarifId } from '$lib/types/api';
+import type { KundeSchreiben, Kundenstatus, TarifId } from '#lib/types/api.ts';
 
 export function kundeFromForm(formData: FormData): KundeSchreiben {
 	return {

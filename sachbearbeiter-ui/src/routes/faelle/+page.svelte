@@ -1,15 +1,15 @@
 <script lang="ts">
-	import * as Table from '$lib/components/ui/table';
-	import * as Card from '$lib/components/ui/card';
-	import PageHeader from '$lib/components/page-header.svelte';
-	import StatusBadge from '$lib/components/status-badge.svelte';
-	import { Checkbox } from '$lib/components/ui/checkbox';
-	import { Label } from '$lib/components/ui/label';
+	import * as Table from '#lib/components/ui/table/index.ts';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import PageHeader from '#lib/components/page-header.svelte';
+	import StatusBadge from '#lib/components/status-badge.svelte';
+	import { Checkbox } from '#lib/components/ui/checkbox/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
 	import { goto, invalidateAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { onDestroy, onMount } from 'svelte';
-	import { date, dateTime, euro } from '$lib/format';
-	import type { Schadensfallstatus } from '$lib/types/api';
+	import { date, dateTime, euro } from '#lib/format.ts';
+	import type { Schadensfallstatus } from '#lib/types/api.ts';
 
 	let { data } = $props();
 
@@ -32,7 +32,7 @@
 	function toggleStatus(status: Schadensfallstatus, checked: boolean) {
 		const next = checked ? [...data.filter, status] : data.filter.filter((s) => s !== status);
 		const query = next.join(',');
-		goto(resolve(`/faelle?status=${query}`), { keepFocus: true, noScroll: true });
+		goto(resolve(`faelle?status=${query}`), { reset: false });
 	}
 
 	function openSchadensfall(event: MouseEvent, id: number) {
@@ -109,8 +109,10 @@
 							<Table.Cell class="font-medium">
 								<a
 									href={resolve('/kunden/[id]', { id: String(schadensfall.kundenId) })}
-									class="hover:underline">{schadensfall.kundenName}</a
+									class="hover:underline"
 								>
+									{schadensfall.kundenName}
+								</a>
 							</Table.Cell>
 							<Table.Cell>{dateTime(schadensfall.eingereichtAm)}</Table.Cell>
 							<Table.Cell>{date(schadensfall.behandlungsdatum)}</Table.Cell>

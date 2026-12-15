@@ -1,9 +1,9 @@
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { env } from '$env/dynamic/private';
+import { AGENTEN_TRACELOG } from '$app/env/private';
 
 const target = (() => {
-	const directory = env.AGENTEN_TRACELOG?.trim();
+	const directory = AGENTEN_TRACELOG?.trim();
 	if (!directory) return null;
 	try {
 		mkdirSync(directory, { recursive: true });

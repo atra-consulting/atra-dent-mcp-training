@@ -3,11 +3,11 @@
 	import Brain from '@lucide/svelte/icons/brain';
 	import Wrench from '@lucide/svelte/icons/wrench';
 	import ArrowLeftRight from '@lucide/svelte/icons/arrow-left-right';
-	import { Badge } from '$lib/components/ui/badge';
-	import PageHeader from '$lib/components/page-header.svelte';
-	import { akteurLabel, dateTime } from '$lib/format';
-	import { cn } from '$lib/utils';
-	import type { Protokollakteur, AgentCall } from '$lib/types/api';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import PageHeader from '#lib/components/page-header.svelte';
+	import { akteurLabel, dateTime } from '#lib/format.ts';
+	import { cn } from '#lib/utils.ts';
+	import type { Protokollakteur, AgentCall } from '#lib/types/api.ts';
 
 	let { data } = $props();
 	const schadensfall = $derived(data.schadensfall);

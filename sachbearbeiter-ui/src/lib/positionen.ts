@@ -1,4 +1,4 @@
-import type { Bewertung, Bewertungsposition, Schadenposition } from '$lib/types/api';
+import type { Bewertung, Bewertungsposition, Schadenposition } from '#lib/types/api.ts';
 
 export function findingForPosition(
 	bewertung: Bewertung | null | undefined,

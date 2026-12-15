@@ -1,23 +1,27 @@
-import { env } from '$env/dynamic/private';
+import { KERNSYSTEM_URL, KERNSYSTEM_API_KEY } from '$app/env/private';
 import {
 	ApiError,
 	type Kunde,
 	type ProblemDetails,
 	type RechnungsextraktionResult,
 	type Schadensfall
-} from '$lib/types/api';
-import type { CustomerContext } from '$lib/types/chat';
+} from '#lib/types/api.ts';
+import type { CustomerContext } from '#lib/types/chat.ts';
 
-const base = () => env.KERNSYSTEM_URL ?? 'http://localhost:8080/api/v1';
-const apiKey = () => env.KERNSYSTEM_API_KEY ?? 'atra-lab-2026';
+const base = () => KERNSYSTEM_URL ?? 'http://localhost:8080/api/v1';
+const apiKey = () => KERNSYSTEM_API_KEY ?? 'atra-lab-2026';
 
 async function request<T>(path: string): Promise<T | null> {
 	const response = await fetch(`${base()}${path}`, { headers: { 'X-API-Key': apiKey() } });
 	if (response.status === 404) return null;
 	if (!response.ok) {
 		const problem = (await response.json().catch(() => null)) as ProblemDetails | null;
+
 		throw new ApiError(
-			problem ?? { title: `Kernsystem antwortete mit ${response.status}`, status: response.status }
+			problem ?? {
+				title: `Kernsystem antwortete mit ${response.status}`,
+				status: response.status
+			}
 		);
 	}
 	return (await response.json()) as T;
@@ -43,7 +47,7 @@ export async function extractRechnung(
 	const response = await fetch(`${base()}/rechnungsextraktion`, {
 		method: 'POST',
 		headers: { 'X-API-Key': apiKey(), 'Content-Type': 'application/pdf' },
-		body: body,
+		body,
 		// @ts-expect-error duplex gehoert zu undici und fehlt in den DOM-Typen
 		duplex: 'half'
 	});

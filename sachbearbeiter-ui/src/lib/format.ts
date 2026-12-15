@@ -1,4 +1,4 @@
-import type { Ablehnungsgrund, GozZustand, Schadensfallstatus } from '$lib/types/api';
+import type { Ablehnungsgrund, GozZustand, Schadensfallstatus } from '#lib/types/api.ts';
 
 const euroFormat = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
 const dateFormat = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium' });

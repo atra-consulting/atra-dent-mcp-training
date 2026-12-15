@@ -151,7 +151,7 @@ IntelliJ and VS Code are checked in — see
 [README.md](README.md#attaching-a-debugger).
 
 Prerequisites: Java 25 (six Spring Boot applications), Maven 3.9+, Node.js
-20.19+ (or 22.12+). Typst and Python 3 only to rebuild Bedingungswerke,
+22.17+. Typst and Python 3 only to rebuild Bedingungswerke,
 Rechnungen and health declarations — the finished documents sit under
 `wissen/generated/` and `submissions/`.
 

@@ -11,7 +11,7 @@ import type {
 	SchadensfallAendern,
 	Schadensfallstatus,
 	TarifDto
-} from '$lib/types/api';
+} from '#lib/types/api.ts';
 
 export interface BackofficeApi {
 	listKunden(): Promise<Kunde[]>;

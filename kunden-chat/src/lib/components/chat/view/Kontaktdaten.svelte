@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { KontaktdatenView } from '$lib/types/view';
+	import type { KontaktdatenView } from '#lib/types/view.ts';
 
 	let { view }: { view: KontaktdatenView } = $props();
 

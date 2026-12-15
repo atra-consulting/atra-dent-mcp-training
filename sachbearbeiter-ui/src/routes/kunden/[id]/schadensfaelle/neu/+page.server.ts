@@ -1,11 +1,11 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { geldbetragFromInput } from '$lib/format';
-import { backofficeApi } from '$lib/server/backoffice';
-import { gozCatalog } from '$lib/server/goz';
-import { tarifwerk } from '$lib/server/tarifwerk';
-import { checkGoz } from '$lib/server/wissen';
-import { ApiError, type Schadenposition } from '$lib/types/api';
-import type { GozBefund } from '$lib/types/wissen';
+import { geldbetragFromInput } from '#lib/format.ts';
+import { backofficeApi } from '#lib/server/backoffice/index.ts';
+import { gozCatalog } from '#lib/server/goz.ts';
+import { tarifwerk } from '#lib/server/tarifwerk.ts';
+import { checkGoz } from '#lib/server/wissen.ts';
+import { ApiError, type Schadenposition } from '#lib/types/api.ts';
+import type { GozBefund } from '#lib/types/wissen.ts';
 
 export async function load({ params }) {
 	const kunde = await backofficeApi().readKunde(Number(params.id));

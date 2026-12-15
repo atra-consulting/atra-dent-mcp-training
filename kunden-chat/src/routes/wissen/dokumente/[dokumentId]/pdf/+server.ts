@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import { WISSEN_URL } from '$app/env/private';
 import type { RequestHandler } from './$types';
 
-const base = () => env.WISSEN_URL ?? 'http://localhost:8082/api/v1';
+const base = () => WISSEN_URL ?? 'http://localhost:8082/api/v1';
 
 const ID_PATTERN = /^[a-z0-9-]{1,64}$/;
 

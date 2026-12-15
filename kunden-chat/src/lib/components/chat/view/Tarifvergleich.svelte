@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import * as Table from '$lib/components/ui/table';
-	import { currency, months, percent } from '$lib/format';
-	import type { Leistung, TarifvergleichView } from '$lib/types/view';
+	import * as Table from '#lib/components/ui/table/index.ts';
+	import { currency, months, percent } from '#lib/format.ts';
+	import type { Leistung, TarifvergleichView } from '#lib/types/view.ts';
 
 	let { view }: { view: TarifvergleichView } = $props();
 

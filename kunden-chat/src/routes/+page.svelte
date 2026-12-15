@@ -1,23 +1,23 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { Chat } from '@ai-sdk/svelte';
 	import FileText from '@lucide/svelte/icons/file-text';
 	import Paperclip from '@lucide/svelte/icons/paperclip';
 	import Trash2 from '@lucide/svelte/icons/trash-2';
 	import X from '@lucide/svelte/icons/x';
-	import { Button } from '$lib/components/ui/button';
-	import { Checkbox } from '$lib/components/ui/checkbox';
-	import { Textarea } from '$lib/components/ui/textarea';
-	import * as Alert from '$lib/components/ui/alert';
-	import TraceEntry from '$lib/components/chat/TraceEntry.svelte';
-	import ViewBlock from '$lib/components/chat/view/ViewBlock.svelte';
-	import { markdownToHtml } from '$lib/markdown';
-	import { displayParts, author, type DisplayPart } from '$lib/trace';
-	import type { RechnungsextraktionResult } from '$lib/types/api';
-	import type { ChatUIMessage } from '$lib/types/chat';
-	import { MAX_VIEWS, type View } from '$lib/types/view';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Checkbox } from '#lib/components/ui/checkbox/index.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import TraceEntry from '#lib/components/chat/TraceEntry.svelte';
+	import ViewBlock from '#lib/components/chat/view/ViewBlock.svelte';
+	import { markdownToHtml } from '#lib/markdown.ts';
+	import { displayParts, author, type DisplayPart } from '#lib/trace.ts';
+	import type { RechnungsextraktionResult } from '#lib/types/api.ts';
+	import type { ChatUIMessage } from '#lib/types/chat.ts';
+	import { MAX_VIEWS, type View } from '#lib/types/view.ts';
 
 	let statusText = $state<string | null>(null);
 
@@ -146,7 +146,10 @@
 
 	type DisplayBlock =
 		| { kind: 'text'; text: string; index: number }
-		| { kind: 'trace'; traces: Extract<DisplayPart, { kind: 'trace' }>[] };
+		| {
+				kind: 'trace';
+				traces: Extract<DisplayPart, { kind: 'trace' }>[];
+		  };
 
 	function firstTimestamp(parts: DisplayPart[]): string | undefined {
 		const found = parts.find(
@@ -219,7 +222,9 @@
 
 	function send() {
 		const text = input.trim();
+
 		if ((!text && !beleg) || isBusy || belegLoading) return;
+
 		void chat.sendMessage(
 			{ text, metadata: belegFile ? { belegFile } : undefined },
 			beleg ? { body: { beleg } } : undefined
@@ -429,10 +434,10 @@
 
 		{#if chat.error}
 			<Alert.Root variant="destructive">
-				<Alert.Title
-					>{chat.error.message ||
-						'Ich bin gerade nicht erreichbar — bitte versuchen Sie es gleich noch einmal.'}</Alert.Title
-				>
+				<Alert.Title>
+					{chat.error.message ||
+						'Ich bin gerade nicht erreichbar — bitte versuchen Sie es gleich noch einmal.'}
+				</Alert.Title>
 				<Alert.Description>
 					<Button variant="outline" size="sm" class="mt-2" onclick={() => void chat.regenerate()}>
 						Erneut versuchen

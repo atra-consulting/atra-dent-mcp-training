@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { asNumber, currency } from '$lib/format';
-	import type { BeitragsvergleichView } from '$lib/types/view';
+	import { asNumber, currency } from '#lib/format.ts';
+	import type { BeitragsvergleichView } from '#lib/types/view.ts';
 
 	let { view }: { view: BeitragsvergleichView } = $props();
 

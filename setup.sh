@@ -15,7 +15,7 @@ subproject.
 
 Checked:
   java 25, mvn         Rechenkern, Kernsystem, Wissensdienst, agenten
-  node 20.19+, npm     sachbearbeiter-ui, kunden-chat
+  node 22.17+, npm     sachbearbeiter-ui, kunden-chat
   typst, python3       hint only -- rebuilding the documents, the Rechnung form
   curl, lsof           hint only -- the health and port checks of start.sh
   .env                 hint only -- GEMINI_API_KEY for the three agents
@@ -81,13 +81,13 @@ check_node() {
     version="$(node --version | sed 's/^v//')"
     major="${version%%.*}"
     minor="$(echo "$version" | cut -d. -f2)"
-    if [ "$major" -lt 20 ] || { [ "$major" -eq 20 ] && [ "$minor" -lt 19 ]; }; then
+    if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 17 ]; }; then
       ok=false
-      missing+=("node -- Version ${version} ist zu alt, Vite 8 verlangt 20.19+ oder 22.12+: https://nodejs.org")
+      missing+=("node -- Version ${version} ist zu alt, SvelteKit 3 verlangt 22.17+: https://nodejs.org")
     fi
   else
     ok=false
-    missing+=("node -- Die Oberflächen brauchen Node.js 20.19+ (oder 22.12+): https://nodejs.org (macOS: brew install node)")
+    missing+=("node -- Die Oberflächen brauchen Node.js 22.17+: https://nodejs.org (macOS: brew install node)")
   fi
   if ! command -v npm >/dev/null 2>&1; then
     ok=false

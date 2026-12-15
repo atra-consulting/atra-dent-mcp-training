@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { date, currency } from '$lib/format';
+	import { date, currency } from '#lib/format.ts';
 	import {
 		ablehnungsgrundLabel,
 		STAGE_LABELS,
 		statusNote,
 		statusStage,
 		type SchadensfaelleView
-	} from '$lib/types/view';
+	} from '#lib/types/view.ts';
 
 	let { view }: { view: SchadensfaelleView } = $props();
 

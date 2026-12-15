@@ -1,7 +1,7 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { backofficeApi } from '$lib/server/backoffice';
-import { kundeFromForm } from '$lib/server/kunde-form-data';
-import { ApiError, type KundeAendern } from '$lib/types/api';
+import { backofficeApi } from '#lib/server/backoffice/index.ts';
+import { kundeFromForm } from '#lib/server/kunde-form-data.ts';
+import { ApiError, type KundeAendern } from '#lib/types/api.ts';
 
 export async function load({ params }) {
 	const api = backofficeApi();
