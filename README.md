@@ -66,7 +66,7 @@ flows (Tarifwechsel and Schadensfall) run end to end:
 |---|---|---|
 | **Java** | 25 (LTS) | the six Spring Boot applications — e.g. [Temurin](https://adoptium.net) |
 | **Maven** | 3.9+ | builds and starts them |
-| **Node.js** | 20.19+ or 22.12+ | the two SvelteKit user interfaces |
+| **Node.js** | 22.17+ | the two SvelteKit user interfaces |
 | **Typst** | current | only to rebuild Bedingungswerke, Rechnungen and health declarations — the finished documents ship under `wissen/generated/` and `submissions/` in the repository |
 | **Python** | 3 | only for the form of the Rechnung generator |
 
