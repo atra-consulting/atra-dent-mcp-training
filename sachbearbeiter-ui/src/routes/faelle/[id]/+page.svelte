@@ -5,22 +5,22 @@
 	import Hourglass from '@lucide/svelte/icons/hourglass';
 	import Info from '@lucide/svelte/icons/info';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import * as Card from '$lib/components/ui/card';
-	import * as Table from '$lib/components/ui/table';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Badge } from '$lib/components/ui/badge';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { Textarea } from '$lib/components/ui/textarea';
-	import PageHeader from '$lib/components/page-header.svelte';
-	import StatusBadge from '$lib/components/status-badge.svelte';
-	import BewertungCard from '$lib/components/bewertung-card.svelte';
-	import Bearbeitungsprotokoll from '$lib/components/bearbeitungsprotokoll.svelte';
-	import { ablehnungsgrund, date, euro, gozZustand } from '$lib/format';
-	import { findingForPosition, orphanedFindings } from '$lib/positionen';
-	import type { Ablehnungsgrund, Bewertungsempfehlung, GozZustand } from '$lib/types/api';
-	import type { Outcome } from '$lib/types/schadensfallagent';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import * as Table from '#lib/components/ui/table/index.ts';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
+	import PageHeader from '#lib/components/page-header.svelte';
+	import StatusBadge from '#lib/components/status-badge.svelte';
+	import BewertungCard from '#lib/components/bewertung-card.svelte';
+	import Bearbeitungsprotokoll from '#lib/components/bearbeitungsprotokoll.svelte';
+	import { ablehnungsgrund, date, euro, gozZustand } from '#lib/format.ts';
+	import { findingForPosition, orphanedFindings } from '#lib/positionen.ts';
+	import type { Ablehnungsgrund, Bewertungsempfehlung, GozZustand } from '#lib/types/api.ts';
+	import type { Outcome } from '#lib/types/schadensfallagent.ts';
 
 	let { data, form } = $props();
 	const schadensfall = $derived(data.schadensfall);
@@ -95,7 +95,7 @@
 
 <PageHeader
 	eyebrow="Arbeitsvorrat"
-	eyebrowHref={resolve('/faelle')}
+	eyebrowHref={resolve('faelle')}
 	title="Fall {schadensfall.id}"
 	{subline}
 >
@@ -195,8 +195,10 @@
 								{:else}
 									<span
 										class="text-muted-foreground"
-										title="Material, Labor oder Verlangensleistung">ohne Ziffer</span
+										title="Material, Labor oder Verlangensleistung"
 									>
+										ohne Ziffer
+									</span>
 								{/if}
 							</Table.Cell>
 							<Table.Cell>{position.beschreibung}</Table.Cell>

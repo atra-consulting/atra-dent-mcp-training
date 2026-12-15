@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
-import { backofficeApi } from '$lib/server/backoffice';
-import type { Schadensfallstatus } from '$lib/types/api';
+import { backofficeApi } from '#lib/server/backoffice/index.ts';
+import type { Schadensfallstatus } from '#lib/types/api.ts';
 
 const ALL: Schadensfallstatus[] = [
 	'eingereicht',

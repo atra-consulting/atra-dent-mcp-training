@@ -2,11 +2,11 @@
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import { SvelteSet } from 'svelte/reactivity';
-	import * as Table from '$lib/components/ui/table';
-	import { Badge } from '$lib/components/ui/badge';
-	import StatusBadge from '$lib/components/status-badge.svelte';
-	import { akteurLabel, dateTime } from '$lib/format';
-	import type { Protokolleintrag, Protokollakteur, AgentCall } from '$lib/types/api';
+	import * as Table from '#lib/components/ui/table/index.ts';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import StatusBadge from '#lib/components/status-badge.svelte';
+	import { akteurLabel, dateTime } from '#lib/format.ts';
+	import type { Protokolleintrag, Protokollakteur, AgentCall } from '#lib/types/api.ts';
 
 	let { entries }: { entries: Protokolleintrag[] } = $props();
 

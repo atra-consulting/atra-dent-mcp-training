@@ -1,7 +1,7 @@
-import { readCustomerContext } from '$lib/server/kernsystem';
-import { tarifwerk } from '$lib/server/tarifwerk';
-import type { LeistungsbereichSchluessel, TarifId } from '$lib/types/api';
-import type { AgentClient, AgentEvent, AgentInput, CustomerContext } from '$lib/types/chat';
+import { readCustomerContext } from '#lib/server/kernsystem.ts';
+import { tarifwerk } from '#lib/server/tarifwerk.ts';
+import type { LeistungsbereichSchluessel, TarifId } from '#lib/types/api.ts';
+import type { AgentClient, AgentEvent, AgentInput, CustomerContext } from '#lib/types/chat.ts';
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

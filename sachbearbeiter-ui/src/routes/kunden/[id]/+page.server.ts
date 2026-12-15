@@ -1,10 +1,10 @@
 import { error, fail } from '@sveltejs/kit';
-import { geldbetragFromInput } from '$lib/format';
-import { avatarUrl } from '$lib/server/avatar';
-import { backofficeApi } from '$lib/server/backoffice';
-import { staffelbetrag, tarifwerk } from '$lib/server/tarifwerk';
-import { listDocuments } from '$lib/server/wissen';
-import { currentVersicherungsjahr, inVersicherungsjahr } from '$lib/versicherung';
+import { geldbetragFromInput } from '#lib/format.ts';
+import { avatarUrl } from '#lib/server/avatar.ts';
+import { backofficeApi } from '#lib/server/backoffice/index.ts';
+import { staffelbetrag, tarifwerk } from '#lib/server/tarifwerk.ts';
+import { listDocuments } from '#lib/server/wissen.ts';
+import { currentVersicherungsjahr, inVersicherungsjahr } from '#lib/versicherung.ts';
 import {
 	ApiError,
 	type Ablehnungsgrund,
@@ -12,7 +12,7 @@ import {
 	type LeistungsbereichSchluessel,
 	type SchadensfallAendern,
 	type Schadensfallstatus
-} from '$lib/types/api';
+} from '#lib/types/api.ts';
 
 export async function load({ params }) {
 	const id = Number(params.id);

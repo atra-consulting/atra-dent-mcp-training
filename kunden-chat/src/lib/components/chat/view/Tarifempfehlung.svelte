@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { TarifempfehlungView } from '$lib/types/view';
+	import type { TarifempfehlungView } from '#lib/types/view.ts';
 
 	let { view }: { view: TarifempfehlungView } = $props();
 

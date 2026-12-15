@@ -1,9 +1,9 @@
 <script lang="ts">
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import * as Card from '$lib/components/ui/card';
-	import { Badge } from '$lib/components/ui/badge';
-	import { dateTime, euro, eskalationsgrund } from '$lib/format';
-	import type { Bewertung, Geldbetrag } from '$lib/types/api';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { dateTime, euro, eskalationsgrund } from '#lib/format.ts';
+	import type { Bewertung, Geldbetrag } from '#lib/types/api.ts';
 
 	let { bewertung, rechnungsbetrag }: { bewertung: Bewertung | null; rechnungsbetrag: Geldbetrag } =
 		$props();

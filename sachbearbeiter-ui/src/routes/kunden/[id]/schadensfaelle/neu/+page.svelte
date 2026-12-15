@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { enhance } from '$app/forms';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { Button } from '$lib/components/ui/button';
-	import * as Alert from '$lib/components/ui/alert';
-	import PageHeader from '$lib/components/page-header.svelte';
-	import { euro, geldbetragFromInput } from '$lib/format';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import PageHeader from '#lib/components/page-header.svelte';
+	import { euro, geldbetragFromInput } from '#lib/format.ts';
 
-	import type { Gozstatus } from '$lib/types/wissen';
+	import type { Gozstatus } from '#lib/types/wissen.ts';
 
 	let { data, form } = $props();
 
@@ -113,8 +113,10 @@
 				variant="outline"
 				size="sm"
 				disabled={rows.length === 1}
-				onclick={() => (rows = rows.filter((_, index) => index !== i))}>Entfernen</Button
+				onclick={() => (rows = rows.filter((_, index) => index !== i))}
 			>
+				Entfernen
+			</Button>
 		</div>
 		{#if gozByNummer.get(row.goz)}
 			{@const entry = gozByNummer.get(row.goz)}
@@ -171,8 +173,10 @@
 		<Button
 			type="button"
 			variant="outline"
-			href={resolve('/kunden/[id]', { id: String(data.kunde.id) })}>Abbrechen</Button
+			href={resolve('/kunden/[id]', { id: String(data.kunde.id) })}
 		>
+			Abbrechen
+		</Button>
 	</div>
 	{#if findings}
 		<p class="text-xs text-muted-foreground">

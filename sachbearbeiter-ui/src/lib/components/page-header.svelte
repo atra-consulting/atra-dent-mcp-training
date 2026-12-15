@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from '$lib/utils';
+	import { cn } from '#lib/utils.ts';
 	import ChevronLeft from '@lucide/svelte/icons/chevron-left';
 	import type { ResolvedPathname } from '$app/types';
 	import type { Snippet } from 'svelte';

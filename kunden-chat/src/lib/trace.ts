@@ -1,4 +1,4 @@
-import type { ChatUIMessage, TracePoint } from '$lib/types/chat';
+import type { ChatUIMessage, TracePoint } from '#lib/types/chat.ts';
 
 export type DisplayPart =
 	| { kind: 'text'; text: string }

@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { BelegNotReadableError, extractRechnung } from '$lib/server/kernsystem';
+import { BelegNotReadableError, extractRechnung } from '#lib/server/kernsystem.ts';
 
 const MAX_SIZE = 10 * 1024 * 1024;
 

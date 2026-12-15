@@ -1,8 +1,8 @@
 import { fail } from '@sveltejs/kit';
-import { backofficeApi } from '$lib/server/backoffice';
-import { listDocuments } from '$lib/server/wissen';
-import { tarifwerk } from '$lib/server/tarifwerk';
-import { ApiError, type TarifId } from '$lib/types/api';
+import { backofficeApi } from '#lib/server/backoffice/index.ts';
+import { listDocuments } from '#lib/server/wissen.ts';
+import { tarifwerk } from '#lib/server/tarifwerk.ts';
+import { ApiError, type TarifId } from '#lib/types/api.ts';
 
 export async function load() {
 	const tarifwerkData = tarifwerk();

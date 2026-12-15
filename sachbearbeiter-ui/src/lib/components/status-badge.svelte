@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Badge } from '$lib/components/ui/badge';
-	import { schadensfallstatus, schadensfallstatusVariant } from '$lib/format';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { schadensfallstatus, schadensfallstatusVariant } from '#lib/format.ts';
 
 	let { status }: { status: string } = $props();
 </script>

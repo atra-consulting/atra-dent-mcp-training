@@ -3,11 +3,11 @@ import { createUIMessageStream, createUIMessageStreamResponse } from 'ai';
 import type { UIMessage } from 'ai';
 import type { Cookies } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { agentClient } from '$lib/server/agent';
-import { CONVERSATION_COOKIE } from '$lib/server/conversation';
-import { tracelogWrite } from '$lib/server/tracelog';
-import type { RechnungsextraktionResult } from '$lib/types/api';
-import type { ChatMessage, ChatUIMessage } from '$lib/types/chat';
+import { agentClient } from '#lib/server/agent/index.ts';
+import { CONVERSATION_COOKIE } from '#lib/server/conversation.ts';
+import { tracelogWrite } from '#lib/server/tracelog.ts';
+import type { RechnungsextraktionResult } from '#lib/types/api.ts';
+import type { ChatMessage, ChatUIMessage } from '#lib/types/chat.ts';
 
 function toChatMessages(messages: UIMessage[]): ChatMessage[] {
 	return messages.map((message) => ({

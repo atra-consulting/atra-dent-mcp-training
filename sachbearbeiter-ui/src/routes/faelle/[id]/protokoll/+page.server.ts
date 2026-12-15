@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { backofficeApi } from '$lib/server/backoffice';
+import { backofficeApi } from '#lib/server/backoffice/index.ts';
 
 export const load: PageServerLoad = async ({ params }) => {
 	const id = Number(params.id);

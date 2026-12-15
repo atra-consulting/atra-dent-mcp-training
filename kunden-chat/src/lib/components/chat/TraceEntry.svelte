@@ -7,8 +7,8 @@
 		transport,
 		unpack,
 		withElapsed
-	} from '$lib/trace';
-	import type { Protocol, TracePoint } from '$lib/types/chat';
+	} from '#lib/trace.ts';
+	import type { Protocol, TracePoint } from '#lib/types/chat.ts';
 
 	let {
 		trace,
@@ -201,10 +201,12 @@
 								{#if transport(field)}<span
 										class="mr-0.5 font-sans"
 										title="über den Transport gesendet, nicht vom Modell erzeugt"
-										aria-hidden="true">⇥</span
-									><span class="sr-only"
-										>über den Transport gesendet, nicht vom Modell erzeugt:&nbsp;</span
-									>{/if}{field}
+										aria-hidden="true"
+									>
+										⇥
+									</span><span class="sr-only">
+										über den Transport gesendet, nicht vom Modell erzeugt:&nbsp;
+									</span>{/if}{field}
 							</dt>
 							<dd>
 								{#if content.length > LONG}

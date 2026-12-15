@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import * as Table from '$lib/components/ui/table';
-	import { Button } from '$lib/components/ui/button';
-	import * as Alert from '$lib/components/ui/alert';
-	import StatusBadge from '$lib/components/status-badge.svelte';
-	import { date, euro } from '$lib/format';
-	import type { Schadensfall } from '$lib/types/api';
+	import * as Table from '#lib/components/ui/table/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import StatusBadge from '#lib/components/status-badge.svelte';
+	import { date, euro } from '#lib/format.ts';
+	import type { Schadensfall } from '#lib/types/api.ts';
 
 	let {
 		schadensfaelle,

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import './layout.css';
 	import { resolve } from '$app/paths';
-	import { Button } from '$lib/components/ui/button';
+	import { Button } from '#lib/components/ui/button/index.ts';
 
 	let { data, children } = $props();
 </script>
@@ -28,9 +28,9 @@
 				</form>
 			</div>
 		{:else}
-			<Button href={resolve('/login')} variant="secondary" size="sm" class="shrink-0"
-				>Anmelden</Button
-			>
+			<Button href={resolve('login')} variant="secondary" size="sm" class="shrink-0">
+				Anmelden
+			</Button>
 		{/if}
 	</header>
 	<div class="min-h-0 flex-1 overflow-y-auto">{@render children()}</div>

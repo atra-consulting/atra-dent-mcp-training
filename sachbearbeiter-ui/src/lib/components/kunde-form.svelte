@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { enhance } from '$app/forms';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { Button } from '$lib/components/ui/button';
-	import { Checkbox } from '$lib/components/ui/checkbox';
-	import * as Alert from '$lib/components/ui/alert';
-	import type { Kunde } from '$lib/types/api';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Checkbox } from '#lib/components/ui/checkbox/index.ts';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import type { Kunde } from '#lib/types/api.ts';
 
 	let {
 		kunde,
@@ -136,8 +136,9 @@
 		<Button
 			type="button"
 			variant="outline"
-			href={kunde ? resolve('/kunden/[id]', { id: String(kunde.id) }) : resolve('/kunden')}
-			>Abbrechen</Button
+			href={kunde ? resolve('/kunden/[id]', { id: String(kunde.id) }) : resolve('kunden')}
 		>
+			Abbrechen
+		</Button>
 	</div>
 </form>

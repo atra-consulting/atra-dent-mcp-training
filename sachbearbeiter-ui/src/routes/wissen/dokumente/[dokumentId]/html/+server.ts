@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { wissenBase } from '$lib/server/wissen';
+import { wissenBase } from '#lib/server/wissen.ts';
 
 export async function GET({ params }) {
 	const response = await fetch(`${wissenBase()}/dokumente/${params.dokumentId}/html`).catch(

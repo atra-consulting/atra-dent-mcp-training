@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { KERNSYSTEM_URL, KERNSYSTEM_API_KEY, RECHENKERN_URL } from '$app/env/private';
 import type {
 	BeitragsberechnungRequest,
 	BeitragsberechnungResult,
@@ -13,14 +13,14 @@ import type {
 	SchadensfallAendern,
 	Schadensfallstatus,
 	TarifDto
-} from '$lib/types/api';
-import { ApiError } from '$lib/types/api';
+} from '#lib/types/api.ts';
+import { ApiError } from '#lib/types/api.ts';
 import type { BackofficeApi } from './api';
 
 export class RestBackofficeApi implements BackofficeApi {
-	#base = env.KERNSYSTEM_URL ?? 'http://localhost:8080/api/v1';
-	#apiKey = env.KERNSYSTEM_API_KEY ?? 'atra-lab-2026';
-	#rechenkernBase = env.RECHENKERN_URL ?? 'http://localhost:8086/api/v1';
+	#base = KERNSYSTEM_URL ?? 'http://localhost:8080/api/v1';
+	#apiKey = KERNSYSTEM_API_KEY ?? 'atra-lab-2026';
+	#rechenkernBase = RECHENKERN_URL ?? 'http://localhost:8086/api/v1';
 
 	async #request<T>(path: string, init?: RequestInit): Promise<T | null> {
 		const response = await fetch(`${this.#base}${path}`, {
@@ -34,6 +34,7 @@ export class RestBackofficeApi implements BackofficeApi {
 		if (response.status === 404) return null;
 		if (!response.ok) {
 			const problem = (await response.json().catch(() => null)) as ProblemDetails | null;
+
 			throw new ApiError(
 				problem ?? {
 					title: `Kernsystem antwortete mit ${response.status}`,
@@ -52,6 +53,7 @@ export class RestBackofficeApi implements BackofficeApi {
 		if (response.status === 404) return null;
 		if (!response.ok) {
 			const problem = (await response.json().catch(() => null)) as ProblemDetails | null;
+
 			throw new ApiError(
 				problem ?? {
 					title: `Rechenkern antwortete mit ${response.status}`,
@@ -128,8 +130,13 @@ export class RestBackofficeApi implements BackofficeApi {
 			method: 'POST',
 			body: JSON.stringify(request)
 		});
+
 		if (!result)
-			throw new ApiError({ title: 'Unerwartete Antwort der Beitragsberechnung', status: 500 });
+			throw new ApiError({
+				title: 'Unerwartete Antwort der Beitragsberechnung',
+				status: 500
+			});
+
 		return result;
 	}
 

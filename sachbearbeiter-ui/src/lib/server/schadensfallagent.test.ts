@@ -6,7 +6,12 @@ import { parse } from 'yaml';
 const { environment } = vi.hoisted(() => ({
 	environment: {} as Record<string, string | undefined>
 }));
-vi.mock('$env/dynamic/private', () => ({ env: environment }));
+vi.mock('$app/env/private', () => ({
+	// Getter statt fester Werte: jeder Test setzt die Variable erst nach dem Import des Moduls.
+	get SCHADENSFALLAGENT_URL() {
+		return environment.SCHADENSFALLAGENT_URL;
+	}
+}));
 
 const { checkSchadensfall, DEFAULT_URL } = await import('./schadensfallagent');
 

@@ -1,8 +1,8 @@
 import { fail } from '@sveltejs/kit';
-import { searchBedingungswerk, listDocuments } from '$lib/server/wissen';
-import { tarifwerk } from '$lib/server/tarifwerk';
-import { ApiError, type TarifId } from '$lib/types/api';
-import type { Fundstelle } from '$lib/types/wissen';
+import { searchBedingungswerk, listDocuments } from '#lib/server/wissen.ts';
+import { tarifwerk } from '#lib/server/tarifwerk.ts';
+import { ApiError, type TarifId } from '#lib/types/api.ts';
+import type { Fundstelle } from '#lib/types/wissen.ts';
 
 const SEARCHABLE_TARIFE: TarifId[] = ['ATRA_DENT_S', 'ATRA_DENT_B', 'ATRA_DENT_X'];
 const ALL = 'ALLE';

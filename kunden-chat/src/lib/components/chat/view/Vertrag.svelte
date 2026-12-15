@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { date } from '$lib/format';
-	import type { VertragView } from '$lib/types/view';
+	import { date } from '#lib/format.ts';
+	import type { VertragView } from '#lib/types/view.ts';
 
 	let { view }: { view: VertragView } = $props();
 

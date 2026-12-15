@@ -1,7 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { backofficeApi } from '$lib/server/backoffice';
-import { kundeFromForm } from '$lib/server/kunde-form-data';
-import { ApiError } from '$lib/types/api';
+import { backofficeApi } from '#lib/server/backoffice/index.ts';
+import { kundeFromForm } from '#lib/server/kunde-form-data.ts';
+import { ApiError } from '#lib/types/api.ts';
 
 export async function load() {
 	return { tarife: await backofficeApi().listTarife() };

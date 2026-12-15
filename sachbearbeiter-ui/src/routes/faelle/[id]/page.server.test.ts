@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/types/api';
+import { ApiError } from '#lib/types/api.ts';
 
 const { updateSchadensfall, readSchadensfall, checkSchadensfall } = vi.hoisted(() => ({
 	updateSchadensfall: vi.fn(),
@@ -7,10 +7,10 @@ const { updateSchadensfall, readSchadensfall, checkSchadensfall } = vi.hoisted((
 	checkSchadensfall: vi.fn()
 }));
 
-vi.mock('$lib/server/backoffice', () => ({
+vi.mock('#lib/server/backoffice/index.ts', () => ({
 	backofficeApi: () => ({ updateSchadensfall, readSchadensfall })
 }));
-vi.mock('$lib/server/schadensfallagent', () => ({ checkSchadensfall }));
+vi.mock('#lib/server/schadensfallagent.ts', () => ({ checkSchadensfall }));
 
 const { actions } = await import('./+page.server');
 

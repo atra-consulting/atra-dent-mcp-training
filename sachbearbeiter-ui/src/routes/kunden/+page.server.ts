@@ -1,6 +1,6 @@
-import { avatarUrl } from '$lib/server/avatar';
-import { backofficeApi } from '$lib/server/backoffice';
-import { beitragsmonateSince } from '$lib/versicherung';
+import { avatarUrl } from '#lib/server/avatar.ts';
+import { backofficeApi } from '#lib/server/backoffice/index.ts';
+import { beitragsmonateSince } from '#lib/versicherung.ts';
 
 export async function load() {
 	const api = backofficeApi();

@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import * as Card from '$lib/components/ui/card';
-	import * as Table from '$lib/components/ui/table';
-	import PageHeader from '$lib/components/page-header.svelte';
-	import SortableColumn from '$lib/components/sortable-column.svelte';
-	import { Badge } from '$lib/components/ui/badge';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { date, euro } from '$lib/format';
+	import * as Card from '#lib/components/ui/card/index.ts';
+	import * as Table from '#lib/components/ui/table/index.ts';
+	import PageHeader from '#lib/components/page-header.svelte';
+	import SortableColumn from '#lib/components/sortable-column.svelte';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { date, euro } from '#lib/format.ts';
 	import Search from '@lucide/svelte/icons/search';
 	import UserPlus from '@lucide/svelte/icons/user-plus';
 	import X from '@lucide/svelte/icons/x';
@@ -126,9 +126,8 @@
 
 <PageHeader eyebrow="Bestand" title="Kunden" subline={summary}>
 	{#snippet actions()}
-		<Button href={resolve('/kunden/neu')} variant="secondary">
-			<UserPlus aria-hidden="true" />
-			Kunde anlegen
+		<Button href={resolve('kunden/neu')} variant="secondary">
+			<UserPlus aria-hidden="true" /> Kunde anlegen
 		</Button>
 	{/snippet}
 
@@ -205,45 +204,59 @@
 					column="id"
 					activeColumn={sortColumn}
 					direction={sortDirection}
-					onsort={sortBy}>Nr.</SortableColumn
+					onsort={sortBy}
 				>
+					Nr.
+				</SortableColumn>
 				<SortableColumn
 					column="name"
 					activeColumn={sortColumn}
 					direction={sortDirection}
-					onsort={sortBy}>Name</SortableColumn
+					onsort={sortBy}
 				>
+					Name
+				</SortableColumn>
 				<SortableColumn
 					column="geburtsdatum"
 					activeColumn={sortColumn}
 					direction={sortDirection}
-					onsort={sortBy}>Geburtsdatum</SortableColumn
+					onsort={sortBy}
 				>
+					Geburtsdatum
+				</SortableColumn>
 				<SortableColumn
 					column="ort"
 					activeColumn={sortColumn}
 					direction={sortDirection}
-					onsort={sortBy}>Ort</SortableColumn
+					onsort={sortBy}
 				>
+					Ort
+				</SortableColumn>
 				<SortableColumn
 					column="tarif"
 					activeColumn={sortColumn}
 					direction={sortDirection}
-					onsort={sortBy}>Tarif</SortableColumn
+					onsort={sortBy}
 				>
+					Tarif
+				</SortableColumn>
 				<SortableColumn
 					column="status"
 					activeColumn={sortColumn}
 					direction={sortDirection}
-					onsort={sortBy}>Status</SortableColumn
+					onsort={sortBy}
 				>
+					Status
+				</SortableColumn>
 				<SortableColumn
 					column="balance"
 					activeColumn={sortColumn}
 					direction={sortDirection}
 					onsort={sortBy}
-					align="right">Wirtschaftlichkeit</SortableColumn
+					align="right"
 				>
+					Wirtschaftlichkeit
+				</SortableColumn>
 			</Table.Row>
 		</Table.Header>
 		<Table.Body>
@@ -261,12 +274,19 @@
 					</Table.Cell>
 					<Table.Cell>{date(kunde.geburtsdatum)}</Table.Cell>
 					<Table.Cell>{kunde.adresse.ort}</Table.Cell>
-					<Table.Cell><Badge variant="secondary">{kunde.tarifName}</Badge></Table.Cell>
+
 					<Table.Cell>
-						{#if kunde.status === 'inaktiv'}<Badge variant="outline">inaktiv</Badge>{:else}<Badge
-								>aktiv</Badge
-							>{/if}
+						<Badge variant="secondary">{kunde.tarifName}</Badge>
 					</Table.Cell>
+
+					<Table.Cell>
+						{#if kunde.status === 'inaktiv'}
+							<Badge variant="outline">inaktiv</Badge>
+						{:else}
+							<Badge>aktiv</Badge>
+						{/if}
+					</Table.Cell>
+
 					<Table.Cell class="text-right">
 						{#if kunde.balance === null}
 							<span class="text-muted-foreground">—</span>

@@ -1,9 +1,9 @@
 import { error, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { backofficeApi } from '$lib/server/backoffice';
-import { checkSchadensfall } from '$lib/server/schadensfallagent';
-import { geldbetragFromInput } from '$lib/format';
-import { ApiError, type Ablehnungsgrund, type SchadensfallAendern } from '$lib/types/api';
+import { backofficeApi } from '#lib/server/backoffice/index.ts';
+import { checkSchadensfall } from '#lib/server/schadensfallagent.ts';
+import { geldbetragFromInput } from '#lib/format.ts';
+import { ApiError, type Ablehnungsgrund, type SchadensfallAendern } from '#lib/types/api.ts';
 
 export const load: PageServerLoad = async ({ params }) => {
 	const id = Number(params.id);

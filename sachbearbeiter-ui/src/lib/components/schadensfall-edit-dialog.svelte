@@ -1,19 +1,19 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import * as Dialog from '$lib/components/ui/dialog';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { Button } from '$lib/components/ui/button';
-	import { Textarea } from '$lib/components/ui/textarea';
-	import * as Alert from '$lib/components/ui/alert';
-	import { Checkbox } from '$lib/components/ui/checkbox';
-	import { ablehnungsgrund, euro, schadensfallstatus } from '$lib/format';
+	import * as Dialog from '#lib/components/ui/dialog/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
+	import * as Alert from '#lib/components/ui/alert/index.ts';
+	import { Checkbox } from '#lib/components/ui/checkbox/index.ts';
+	import { ablehnungsgrund, euro, schadensfallstatus } from '#lib/format.ts';
 	import type {
 		ErstattungsberechnungResult,
 		Rechenschritt,
 		Schadensfall,
 		Schadensfallstatus
-	} from '$lib/types/api';
+	} from '#lib/types/api.ts';
 
 	let {
 		schadensfall,
@@ -105,13 +105,13 @@
 							required
 							class="h-9 rounded-md border border-input bg-background px-3 text-sm"
 						>
-							<option value="" disabled selected={!schadensfall.ablehnungsgrund}
-								>bitte wählen …</option
-							>
+							<option value="" disabled selected={!schadensfall.ablehnungsgrund}>
+								bitte wählen …
+							</option>
 							{#each ablehnungsgruende as grund (grund)}
-								<option value={grund} selected={schadensfall.ablehnungsgrund === grund}
-									>{ablehnungsgrund(grund)}</option
-								>
+								<option value={grund} selected={schadensfall.ablehnungsgrund === grund}>
+									{ablehnungsgrund(grund)}
+								</option>
 							{/each}
 						</select>
 					</div>
@@ -174,9 +174,9 @@
 							</ol>
 							<div class="mt-3 flex items-center justify-between gap-3">
 								<p class="text-sm">
-									<span class="font-semibold text-primary"
-										>{euro(calculation.erstattungsbetrag)}</span
-									>
+									<span class="font-semibold text-primary">
+										{euro(calculation.erstattungsbetrag)}
+									</span>
 									<span class="text-xs text-muted-foreground">
 										· Eigenanteil {euro(calculation.eigenanteil)} · Jahr {calculation.versicherungsjahr}
 									</span>

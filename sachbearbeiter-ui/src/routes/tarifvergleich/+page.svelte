@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { Input } from '$lib/components/ui/input';
-	import { Label } from '$lib/components/ui/label';
-	import { Button } from '$lib/components/ui/button';
-	import PageHeader from '$lib/components/page-header.svelte';
-	import { euro } from '$lib/format';
-	import type { TarifLeistung } from '$lib/types/tarifwerk';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import PageHeader from '#lib/components/page-header.svelte';
+	import { euro } from '#lib/format.ts';
+	import type { TarifLeistung } from '#lib/types/tarifwerk.ts';
 
 	let { data, form } = $props();
 
@@ -51,9 +51,9 @@
 				value={form?.gewuenschterBeginn ?? ''}
 			/>
 		</div>
-		<Button type="submit" class="bg-akzent-verlauf border-0 hover:opacity-90"
-			>Beiträge berechnen</Button
-		>
+		<Button type="submit" class="bg-akzent-verlauf border-0 hover:opacity-90">
+			Beiträge berechnen
+		</Button>
 	</form>
 	{#if form?.formError}<p class="mt-2 text-sm text-destructive">{form.formError}</p>{/if}
 </section>
@@ -87,11 +87,9 @@
 			<tr>
 				<td class="border-b p-2 font-medium">Basisbeitrag ab 18–30 (Kernsystem)</td>
 				{#each data.tarife as tarif (tarif.schluessel)}
-					<td class="border-b p-2"
-						>{euro(
-							data.tarifDtos.find((t) => t.id === tarif.schluessel)?.basisbeitragMonatlich
-						)}</td
-					>
+					<td class="border-b p-2">
+						{euro(data.tarifDtos.find((t) => t.id === tarif.schluessel)?.basisbeitragMonatlich)}
+					</td>
 				{/each}
 			</tr>
 			{#if form?.results}
@@ -109,17 +107,17 @@
 			<tr>
 				<td class="border-b p-2 font-medium">Selbstbehalt p. a.</td>
 				{#each data.tarife as tarif (tarif.schluessel)}
-					<td class="border-b p-2"
-						>{tarif.selbstbehalt === 0 ? 'keiner' : euro(tarif.selbstbehalt)}</td
-					>
+					<td class="border-b p-2">
+						{tarif.selbstbehalt === 0 ? 'keiner' : euro(tarif.selbstbehalt)}
+					</td>
 				{/each}
 			</tr>
 			<tr>
 				<td class="border-b p-2 font-medium">Jahreshöchstgrenze</td>
 				{#each data.tarife as tarif (tarif.schluessel)}
-					<td class="border-b p-2"
-						>{tarif.jahreshoechstgrenze === null ? 'keine' : euro(tarif.jahreshoechstgrenze)}</td
-					>
+					<td class="border-b p-2">
+						{tarif.jahreshoechstgrenze === null ? 'keine' : euro(tarif.jahreshoechstgrenze)}
+					</td>
 				{/each}
 			</tr>
 			<tr>
@@ -145,9 +143,9 @@
 						<span class="text-muted-foreground"> {leistungsbereich.name}</span>
 					</td>
 					{#each data.tarife as tarif (tarif.schluessel)}
-						<td class="border-b p-2"
-							>{leistungstext(tarif.leistungen?.[leistungsbereich.schluessel])}</td
-						>
+						<td class="border-b p-2">
+							{leistungstext(tarif.leistungen?.[leistungsbereich.schluessel])}
+						</td>
 					{/each}
 				</tr>
 			{/each}
